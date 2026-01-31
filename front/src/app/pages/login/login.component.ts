@@ -30,6 +30,12 @@ export class LoginComponent {
       this.error.set('El correo es requerido');
       return;
     }
+
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(emailZanitized)) {
+      this.error.set('El correo no es valido');
+      return;
+    }
     this.error.set('');
     this.loading.set(true);
     this.userService.findByEmail(emailZanitized).subscribe({

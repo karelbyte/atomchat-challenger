@@ -1,0 +1,7 @@
+/node_modules
+/back/dist
+/dist
+.angular
+*.log
+.env
+.env.*
