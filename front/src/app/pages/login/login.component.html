@@ -1,0 +1,40 @@
+<div class="min-h-screen flex items-center justify-center bg-slate-100 p-4">
+  <div class="w-full max-w-sm rounded-xl bg-white shadow-lg p-6">
+    <h1 class="text-xl font-semibold text-slate-800 mb-4">Iniciar sesión</h1>
+    <form (ngSubmit)="onSubmit()" class="space-y-4">
+      <div>
+        <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Correo</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          placeholder="tu@correo.com"
+          [disabled]="loading()"
+        />
+      </div>
+      @if (error()) {
+        <p class="text-sm text-red-600">{{ error() }}</p>
+      }
+      <button
+        type="submit"
+        [disabled]="loading()"
+        class="w-full rounded-lg bg-blue-600 py-2 text-white font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {{ loading() ? 'Espera...' : 'Entrar' }}
+      </button>
+    </form>
+  </div>
+</div>
+
+@if (showDialog()) {
+  <app-confirm-dialog
+    title="Crear usuario"
+    message="No existe un usuario con este correo. ¿Deseas crearlo?"
+    confirmLabel="Crear"
+    cancelLabel="Cancelar"
+    (confirm)="onConfirmCreate()"
+    (cancel)="onCancelDialog()"
+  />
+}

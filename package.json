@@ -1,0 +1,7 @@
+{
+  "name": "atomchat-challenger",
+  "private": true,
+  "scripts": {
+    "emulate": "npm run build --prefix back && firebase emulators:start --only firestore,functions"
+  }
+}

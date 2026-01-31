@@ -1,0 +1,26 @@
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+  role="dialog"
+  aria-modal="true"
+>
+  <div class="w-full max-w-sm rounded-xl bg-white shadow-xl p-6">
+    <h2 class="text-lg font-semibold text-slate-800 mb-2">{{ title() }}</h2>
+    <p class="text-slate-600 mb-6">{{ message() }}</p>
+    <div class="flex gap-3 justify-end">
+      <button
+        type="button"
+        (click)="cancel.emit()"
+        class="rounded-lg border border-slate-300 px-4 py-2 text-slate-700 hover:bg-slate-50"
+      >
+        {{ cancelLabel() }}
+      </button>
+      <button
+        type="button"
+        (click)="confirm.emit()"
+        class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+      >
+        {{ confirmLabel() }}
+      </button>
+    </div>
+  </div>
+</div>

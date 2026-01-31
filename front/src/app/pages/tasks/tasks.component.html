@@ -1,0 +1,153 @@
+<div class="min-h-screen bg-slate-100 p-4 md:p-6">
+  <div class="mx-auto max-w-2xl">
+    <header class="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="text-xl text-slate-500">{{ userEmail }}</p>
+        <h1 class="text-xl font-semibold text-slate-800">Mis tareas</h1>
+      </div>
+      <button
+        type="button"
+        (click)="logout()"
+        class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-slate-700 hover:bg-slate-50"
+      >
+        Cerrar sesion
+      </button>
+    </header>
+
+    <section class="mb-6 rounded-xl bg-white p-4 shadow">
+      <h2 class="mb-3 text-sm font-medium text-slate-700">Nueva tarea</h2>
+      <form (ngSubmit)="addTask()" class="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <div class="flex-1">
+          <label for="new-title" class="sr-only">Titulo</label>
+          <input
+            id="new-title"
+            type="text"
+            [(ngModel)]="newTitle"
+            name="newTitle"
+            placeholder="Titulo"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          />
+        </div>
+        <div class="flex-1">
+          <label for="new-desc" class="sr-only">Descripcion</label>
+          <input
+            id="new-desc"
+            type="text"
+            [(ngModel)]="newDescription"
+            name="newDescription"
+            placeholder="Descripción"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          />
+        </div>
+        <button
+          type="submit"
+          class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 sm:shrink-0"
+        >
+          Agregar
+        </button>
+      </form>
+      @if (error()) {
+        <p class="mt-2 text-sm text-red-600">{{ error() }}</p>
+      }
+    </section>
+
+    @if (loading()) {
+      <p class="text-center text-slate-600">Cargando tareas...</p>
+    } @else {
+      <ul class="space-y-3" role="list">
+        @for (task of tasks(); track task.id) {
+          <li class="rounded-xl bg-white p-4 shadow">
+            @if (editingId() === task.id) {
+              <div class="flex flex-col gap-3">
+                <input
+                  type="text"
+                  [(ngModel)]="editTitle"
+                  class="rounded-lg border border-slate-300 px-3 py-2 text-slate-800"
+                  placeholder="Título"
+                />
+                <input
+                  type="text"
+                  [(ngModel)]="editDescription"
+                  class="rounded-lg border border-slate-300 px-3 py-2 text-slate-800"
+                  placeholder="Descripción"
+                />
+                <div class="flex gap-2">
+                  <button
+                    type="button"
+                    (click)="saveEdit()"
+                    class="rounded-lg bg-blue-600 px-3 py-1.5 text-white text-sm hover:bg-blue-700"
+                  >
+                    Guardar
+                  </button>
+                  <button
+                    type="button"
+                    (click)="cancelEdit()"
+                    class="rounded-lg border border-slate-300 px-3 py-1.5 text-slate-700 text-sm hover:bg-slate-50"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            } @else {
+              <div class="flex flex-wrap items-start gap-3">
+                <input
+                  type="checkbox"
+                  [checked]="task.completed"
+                  (change)="toggleCompleted(task)"
+                  [attr.aria-label]="'Marcar como ' + (task.completed ? 'pendiente' : 'completada')"
+                  class="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                />
+                <div class="min-w-0 flex-1">
+                  <p
+                    class="font-medium text-slate-800"
+                    [class.line-through]="task.completed"
+                    [class.text-slate-500]="task.completed"
+                  >
+                    {{ task.title }}
+                  </p>
+                  <p
+                    class="text-sm text-slate-600"
+                    [class.line-through]="task.completed"
+                    [class.text-slate-400]="task.completed"
+                  >
+                    {{ task.description }}
+                  </p>
+                  <p class="mt-1 text-xs text-slate-400">{{ formatDate(task.createdAt) }}</p>
+                </div>
+                <div class="flex gap-2">
+                  <button
+                    type="button"
+                    (click)="startEdit(task)"
+                    class="rounded-lg border border-slate-300 px-2 py-1 text-sm text-slate-700 hover:bg-slate-50"
+                  >
+                    Editar
+                  </button>
+                  <button
+                    type="button"
+                    (click)="confirmDelete(task.id)"
+                    class="rounded-lg border border-red-200 px-2 py-1 text-sm text-red-600 hover:bg-red-50"
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+            }
+          </li>
+        } @empty {
+          <p class="rounded-xl bg-white p-6 text-center text-slate-500 shadow">No hay tareas. Agrega una arriba.</p>
+        }
+      </ul>
+    }
+  </div>
+</div>
+
+@if (deleteConfirmId(); as id) {
+  <app-confirm-dialog
+    title="Eliminar tarea"
+    message="¿Estás seguro de eliminar esta tarea?"
+    confirmLabel="Eliminar"
+    cancelLabel="Cancelar"
+    (confirm)="doDelete()"
+    (cancel)="cancelDelete()"
+  />
+}
